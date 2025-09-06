@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكابتن سلمان الغامدي - كابتن طيار</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a2a6c 0%, #2a4b8c 50%, #3a6bcb 100%);
+            padding: 20px;
+        }
+        
+        .business-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .business-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .business-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #1a2a6c, #3a6bcb, #1a2a6c);
+        }
+        
+        .aviation-wing {
+            color: #1a2a6c;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .profile-container {
+            position: relative;
+            margin: 0 auto 20px;
+            width: 150px;
+            height: 150px;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #1a2a6c;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .name {
+            color: #1a2a6c;
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .name-en {
+            color: #2a4b8c;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .title {
+            color: #3a6bcb;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            padding: 8px 15px;
+            background: #eef4ff;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        
+        .divider {
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #1a2a6c, transparent);
+            margin: 20px auto;
+        }
+        
+        .contact-info {
+            margin: 20px 0;
+            text-align: right;
+        }
+        
+        .contact-info p {
+            margin: 12px 0;
+            color: #333;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        
+        .contact-info i {
+            color: #1a2a6c;
+            margin-left: 10px;
+            width: 20px;
+            font-size: 18px;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: #1a2a6c;
+            color: white;
+            border-radius: 50%;
+            margin: 0 8px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: #3a6bcb;
+            transform: translateY(-5px);
+        }
+        
+        .qrcode {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+        
+        #qrcode {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        .qrcode p {
+            color: #1a2a6c;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .logo {
+            color: #1a2a6c;
+            font-size: 14px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #1a2a6c;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: #3a6bcb;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 480px) {
+            .business-card {
+                padding: 30px 20px;
+            }
+            
+            .profile-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .name {
+                font-size: 24px;
+            }
+            
+            .title {
+                font-size: 18px;
+            }
+        }
+
+        .instructions {
+            background: white;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: right;
+            color: #333;
+        }
+        
+        .instructions h2 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            margin-right: 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="business-card">
+        <div class="aviation-wing">
+            <i class="fas fa-plane"></i>
+        </div>
+        
+        <div class="profile-container">
+            <!-- Placeholder for your photo -->
+            <img src="https://i.imgur.com/placeholder.jpg" alt="الكابتن سلمان الغامدي" class="profile-img" id="profileImage">
+        </div>
+        
+        <h1 class="name">سلمان عبدالعزيز الغامدي</h1>
+        <h2 class="name-en">Salman Abdulaziz S Alghamdi</h2>
+        <h2 class="title">كابتن طيار - Commercial Pilot</h2>
+        <h3 class="title">Multi Engine & Single Engine Land and Sea</h3>
+        
+        <div class="divider"></div>
+        
+        <div class="contact-info">
+            <p><i class="fas fa-phone"></i> الجوال: 0553055109</p>
+            <p><i class="fas fa-envelope"></i> البريد الإلكتروني: captain.sasgh@gmail.com</p>
+            <p><i class="fab fa-linkedin"></i> LinkedIn: <a href="https://www.linkedin.com/in/salman" target="_blank">صفحتي</a></p>
+        </div>
+        
+        <div class="social-icons">
+            <a href="tel:0553055109"><i class="fas fa-phone"></i></a>
+            <a href="mailto:captain.sasgh@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/salman" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        
+        <div class="qrcode">
+            <div id="qrcode"></div>
+            <p>امسح الرمز للتواصل معي</p>
+            <button class="download-btn" onclick="downloadQRCode()">حفظ رمز QR</button>
+        </div>
+        
+        <div class="logo">Captain Salman Alghamdi</div>
+    </div>
+
+    <div class="instructions">
+        <h2>كيفية استخدام البطاقة:</h2>
+        <ol>
+            <li>انسخ الكود كاملاً واحفظه في ملف باسم "salman-card.html"</li>
+            <li>افتح الملف في أي متصفح ويب (Chrome, Firefox, Edge, etc.)</li>
+            <li>لإضافة صورتك الشخصية، استبدل رابط الصورة الحالي برابط صورتك</li>
+            <li>انقر على زر "حفظ رمز QR" لتحميل صورة رمز الاستجابة السريعة</li>
+        </ol>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var qrcode = new QRCode(document.getElementById("qrcode"), {
+                text: "MECARD:N:سلمان الغامدي;TEL:0553055109;EMAIL:captain.sasgh@gmail.com;URL:https://www.linkedin.com/in/salman;NOTE:كابتن طيار - Multi Engine & Single Engine Land and Sea;;",
+                width: 120,
+                height: 120,
+                colorDark : "#1a2a6c",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        });
+
+        function downloadQRCode() {
+            const canvas = document.querySelector("#qrcode canvas");
+            const url = canvas.toDataURL("image/png");
+            const link = document.createElement("a");
+            link.download = "qrcode-captain-salman.png";
+            link.href = url;
+            link.click();
+        }
+
+        document.getElementById('profileImage').addEventListener('click', function() {
+            alert('لإضافة صورتك الشخصية، استبدل رابط الصورة الحالي في الكود برابط صورتك');
+        });
+    </script>
+</body>
+</html>
